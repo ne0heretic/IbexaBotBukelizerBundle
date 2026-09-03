@@ -6,7 +6,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Haeretici\FirewallBundle\Lib\BotValidator;
-use Symfony\Component\Cache\Adapter\RedisTagAwareAdapter;
+use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Haeretici\FirewallBundle\Lib\ChallengeService;
 use Haeretici\FirewallBundle\Lib\ConfigService;
@@ -15,7 +15,7 @@ class KernelListener
 {
     /** @var BotValidator */
     protected $botValidator;
-    /** @var RedisTagAwareAdapter */
+    /** @var TagAwareAdapterInterface */
     protected $cache;
     // Per request vars
     public static ?float $startTime = null;
@@ -44,7 +44,7 @@ class KernelListener
     ];
 
     public function __construct(
-        RedisTagAwareAdapter $cache,
+        TagAwareAdapterInterface $cache,
         ConfigService $configService,
         string $hmacSecret
     ) {

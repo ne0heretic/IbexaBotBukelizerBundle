@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Cache\Adapter\RedisTagAwareAdapter;
+use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
 use Symfony\Bridge\Doctrine\ManagerRegistry;
 use Haeretici\FirewallBundle\Lib\ConfigService;
 use Haeretici\FirewallBundle\Form\FirewallSettingsType;
@@ -17,7 +17,7 @@ use Symfony\Component\Form\FormInterface;
 
 class AdminController extends Controller
 {
-    /** @var RedisTagAwareAdapter */
+    /** @var TagAwareAdapterInterface */
     protected $cache;
     /** @var ManagerRegistry */
     protected $doctrine;
@@ -27,7 +27,7 @@ class AdminController extends Controller
     protected $notificationHandler;
 
     public function __construct(
-        RedisTagAwareAdapter $cache,
+        TagAwareAdapterInterface $cache,
         ManagerRegistry $doctrine,
         ConfigService $configService,
         TranslatableNotificationHandlerInterface $notificationHandler

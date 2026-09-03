@@ -2,11 +2,11 @@
 
 namespace Haeretici\FirewallBundle\Lib;
 
-use Symfony\Component\Cache\Adapter\RedisTagAwareAdapter;
+use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
 
 class BotValidator
 {
-    /** @var RedisTagAwareAdapter */
+    /** @var TagAwareAdapterInterface */
     protected $cache;
     /** @var array */
     private array $config;
@@ -38,7 +38,7 @@ class BotValidator
         '204.15.20.0/22'
     ];
 
-    public function __construct(RedisTagAwareAdapter $cache, ConfigService $configService)
+    public function __construct(TagAwareAdapterInterface $cache, ConfigService $configService)
     {
         $this->cache = $cache;
         $this->config = $configService->getConfig();

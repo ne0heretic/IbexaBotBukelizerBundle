@@ -5,7 +5,7 @@ namespace Haeretici\FirewallBundle\Command;
 use DateInterval;
 use DateTimeImmutable;
 use Symfony\Bridge\Doctrine\ManagerRegistry;
-use Symfony\Component\Cache\Adapter\RedisTagAwareAdapter;
+use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -40,9 +40,9 @@ class SeedDemoDataCommand extends Command
     ];
 
     private ManagerRegistry $doctrine;
-    private RedisTagAwareAdapter $cache;
+    private TagAwareAdapterInterface $cache;
 
-    public function __construct(RedisTagAwareAdapter $cache, ManagerRegistry $doctrine)
+    public function __construct(TagAwareAdapterInterface $cache, ManagerRegistry $doctrine)
     {
         parent::__construct();
         $this->cache = $cache;

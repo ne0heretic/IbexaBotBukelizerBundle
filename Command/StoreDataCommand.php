@@ -5,7 +5,7 @@ namespace Haeretici\FirewallBundle\Command;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\Cache\Adapter\RedisTagAwareAdapter;
+use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
 use Symfony\Bridge\Doctrine\ManagerRegistry;
 use Haeretici\FirewallBundle\Lib\CacheInspector;
 
@@ -15,10 +15,10 @@ class StoreDataCommand extends Command
      * @var ManagerRegistry
      */
     private $doctrine;
-    /** @var RedisTagAwareAdapter */
+    /** @var TagAwareAdapterInterface */
     protected $cache;
 
-    public function __construct(RedisTagAwareAdapter $cache, ManagerRegistry $doctrine)
+    public function __construct(TagAwareAdapterInterface $cache, ManagerRegistry $doctrine)
     {
         parent::__construct(null);
         $this->doctrine = $doctrine;

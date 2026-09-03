@@ -2,14 +2,16 @@
 
 namespace Haeretici\FirewallBundle\Lib;
 
-use Symfony\Component\Cache\Adapter\RedisTagAwareAdapter;
+use LogicException;
 use ReflectionClass;
-use ReflectionProperty;
+use Symfony\Component\Cache\Adapter\RedisTagAwareAdapter;
+use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
+use Symfony\Component\Cache\Adapter\TraceableAdapter;
 
 class CacheInspector
 {
     private static $redis = null;
-    public function __construct(private RedisTagAwareAdapter $cacheAdapter)
+    public function __construct(private TagAwareAdapterInterface $cacheAdapter)
     {
     }
 
@@ -17,18 +19,37 @@ class CacheInspector
         if(self::$redis) {
            return self::$redis;
         }
-        $reflection = new ReflectionClass($this->cacheAdapter);
+        $adapter = $this->unwrapAdapter($this->cacheAdapter);
+        if (!$adapter instanceof RedisTagAwareAdapter) {
+            throw new LogicException(sprintf(
+                'CacheInspector requires a RedisTagAwareAdapter, got "%s".',
+                get_debug_type($adapter)
+            ));
+        }
+        $reflection = new ReflectionClass($adapter);
         $redisProperty = $reflection->getProperty('redis');
         $redisProperty->setAccessible(true);
-        $redis = $redisProperty->getValue($this->cacheAdapter);
+        $redis = $redisProperty->getValue($adapter);
 
         // Full prefix: adapter namespace + your prefix
-        $namespace = $reflection->getProperty('namespace')->getValue($this->cacheAdapter);  // Or hardcode if known
+        $namespace = $reflection->getProperty('namespace')->getValue($adapter);  // Or hardcode if known
         if($namespace) {
             $namespace .= ':';
         }
         self::$redis = ['redis' => $redis, 'namespace' => $namespace];
         return self::$redis;
+    }
+
+    private function unwrapAdapter(TagAwareAdapterInterface $adapter): object
+    {
+        while ($adapter instanceof TraceableAdapter) {
+            $reflection = new ReflectionClass(TraceableAdapter::class);
+            $poolProperty = $reflection->getProperty('pool');
+            $poolProperty->setAccessible(true);
+            $adapter = $poolProperty->getValue($adapter);
+        }
+
+        return $adapter;
     }
 
     /**

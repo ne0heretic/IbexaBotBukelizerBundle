@@ -2,7 +2,7 @@
 
 namespace Haeretici\FirewallBundle\Lib;
 
-use Symfony\Component\Cache\Adapter\RedisTagAwareAdapter;
+use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
 use Symfony\Component\HttpFoundation\Cookie;
 
 class ChallengeService
@@ -11,13 +11,13 @@ class ChallengeService
     public const COOKIE_TOKEN = 'challengeToken';
     public const COOKIE_ID = 'challengeId';
 
-    /** @var RedisTagAwareAdapter */
+    /** @var TagAwareAdapterInterface */
     protected $cache;
     /** @var array */
     private array $config;
     private string $hmacSecret;
 
-    public function __construct(RedisTagAwareAdapter $cache, ConfigService $configService, string $hmacSecret)
+    public function __construct(TagAwareAdapterInterface $cache, ConfigService $configService, string $hmacSecret)
     {
         $this->cache = $cache;
         $this->config = $configService->getConfig();

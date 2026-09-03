@@ -3,7 +3,7 @@
 namespace Haeretici\FirewallBundle\Lib;
 
 use Symfony\Bridge\Doctrine\ManagerRegistry;
-use Symfony\Component\Cache\Adapter\RedisTagAwareAdapter;
+use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
 
 class ConfigService
 {
@@ -11,8 +11,10 @@ class ConfigService
     private array $dbConfig = [];
     private array $mergedConfig;
     private ManagerRegistry $doctrine;
+    private TagAwareAdapterInterface $cache;
+    private string $bucketKey;
 
-    public function __construct(ManagerRegistry $doctrine, RedisTagAwareAdapter $cache, array $defaults)
+    public function __construct(ManagerRegistry $doctrine, TagAwareAdapterInterface $cache, array $defaults)
     {
         $this->doctrine = $doctrine;
         $this->defaults = $defaults;
